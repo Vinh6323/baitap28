@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 28 - Tính tổng số chia hết cho 3</title>
+
+    <style>
+        body{
+            font-family:Arial,sans-serif;
+            background:#f4f4f4;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,.2);
+            width:420px;
+            text-align:center;
+        }
+
+        input{
+            width:90%;
+            padding:10px;
+            margin:10px 0;
+            font-size:16px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:#0d6efd;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#0b5ed7;
+        }
+
+        #result{
+            margin-top:20px;
+            font-size:20px;
+            font-weight:bold;
+            color:red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Tính tổng các số chia hết cho 3</h2>
+
+<form onsubmit="handleSubmit(event)">
+
+<input
+type="number"
+id="start"
+placeholder="Nhập số đầu"
+required>
+
+<input
+type="number"
+id="end"
+placeholder="Nhập số cuối"
+required>
+
+<button type="submit">
+
+Tính tổng
+
+</button>
+
+</form>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function handleSubmit(event)
+{
+
+event.preventDefault();
+
+let start = parseInt(document.getElementById("start").value);
+
+let end = parseInt(document.getElementById("end").value);
+
+if(start > end)
+{
+    [start, end] = [end, start];
+}
+
+let sum = 0;
+
+for(let i = start; i <= end; i++)
+{
+    if(i % 3 == 0)
+    {
+        sum += i;
+    }
+}
+
+document.getElementById("result").innerHTML =
+"Tổng các số chia hết cho 3 = " + sum;
+
+}
+
+</script>
+
+</body>
+</html>
